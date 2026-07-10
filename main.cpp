@@ -8,11 +8,25 @@ void removeTask(std::vector<std::string>& tasks);
 void addTask(std::vector<std::string>& tasks);
 void listTasks(const std::vector<std::string>& tasks);
 int showMenu();
+void loadTasks(std::vector<std::string>& tasks);
 
 
+void loadTasks(std::vector<std::string>& tasks){
+    tasks.clear();
+    std::ifstream file("saveTasks.txt");
+    if(file.is_open()){
+        std::string line;
+        while(getline(file , line)){
+            tasks.push_back(line);
+        }
+        file.close();
+    }else {
+        return;
+    }
+}
 
 void saveTasks(const std::vector<std::string>& tasks) {
-    std::ofstream file("saveTasks.txt" , std::ios::out);
+    std::ofstream file("saveTasks.txt");
     if (file.is_open()) {
         for(const std::string& task :tasks){
             file << task << std::endl;
@@ -70,13 +84,15 @@ int showMenu(){
     std::cout<<"====================================================="<<std::endl;
     std::cout<<"Enter your choice: ";
     int choice;
-    std::cin>> choice; 
+    std::cin >> choice;
+
 
     return choice;
 }
 int main(){
     int choice;
     std::vector<std::string> tasks;
+    loadTasks(tasks);
     do {
         choice = showMenu();
         switch(choice){
