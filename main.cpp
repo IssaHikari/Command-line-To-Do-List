@@ -3,6 +3,41 @@
 #include <string>
 #include <fstream>
 
+void saveTasks(const std::vector<std::string>& tasks);
+void removeTask(std::vector<std::string>& tasks);
+void addTask(std::vector<std::string>& tasks);
+void listTasks(const std::vector<std::string>& tasks);
+int showMenu();
+
+
+
+void saveTasks(const std::vector<std::string>& tasks) {
+    std::ofstream file("saveTasks.txt" , std::ios::out);
+    if (file.is_open()) {
+        for(const std::string& task :tasks){
+            file << task << std::endl;
+        }
+            file.close();
+    }else {
+        std::cout<< "Error: Could not open file."<<std::endl;
+    }
+}
+
+void removeTask(std::vector<std::string>& tasks){
+    listTasks(tasks);
+    if(!tasks.empty()){
+        int index;
+        std::cout<<"Enter the index of the task to remove: ";
+        std::cin>>index;
+        if(index >= 1 && index <= tasks.size()){
+            tasks.erase(tasks.begin() + index - 1);
+            std::cout<< "Task removed successfully!" << std::endl;
+        }else {
+            std::cout<< "Invalid index. Please try again." << std::endl;
+        }
+    }
+}
+
 void addTask(std::vector<std::string>& tasks) {
     std::string task;
     std::cout << "Enter the task: ";
@@ -49,13 +84,14 @@ int main(){
                 addTask(tasks);
                 break;
             case 2:
-                // Remove tasks
+                removeTask(tasks);
                 break;
             case 3:
                 listTasks(tasks);
                 break;
             case 4:
-                // EXIT
+                saveTasks(tasks);
+                std::cout<< "GoodBye!"<< std::endl;
                 break;
             default:
                 std::cout<<"Invalid choice. Please try again." << std::endl;
